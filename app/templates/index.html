@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}NEXT-GEN MOTORS | AIカーコンシェルジュ{% endblock %}
+
+{% block canvas %}
+<div id="main-canvas" class="animate-in fade-in duration-500">
+    <!-- Hero Section from sample.html -->
+    <div class="text-center space-y-8 py-12 md:py-20">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tighter">
+            「探す」のは、もう終わりにしましょう。<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                AIがあなたに最適な一台をプロデュースします。
+            </span>
+        </h1>
+        
+        <p class="text-slate-500 max-w-2xl mx-auto text-lg">
+            あなたのライフスタイルや好みをAIが分析。
+            膨大なデータから、運命の1台を導き出します。
+        </p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+            <!-- Outdoor Mode -->
+            <button 
+                hx-post="{{ base_path }}/api/simulation/start" 
+                hx-vals='{"theme": "outdoor"}'
+                hx-target="#main-canvas" 
+                hx-swap="innerHTML transition:true"
+                hx-indicator="#canvas-loading"
+                class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all border border-base-200 p-8 group hover:-translate-y-1"
+            >
+                <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🏕️</div>
+                <h2 class="font-bold text-primary text-xl text-center">アウトドア</h2>
+                <p class="text-xs opacity-50 mt-2">キャンプや登山に最適なSUVを提案</p>
+            </button>
+
+            <!-- Urban Mode -->
+            <button 
+                hx-post="{{ base_path }}/api/simulation/start" 
+                hx-vals='{"theme": "urban"}'
+                hx-target="#main-canvas" 
+                hx-swap="innerHTML transition:true"
+                hx-indicator="#canvas-loading"
+                class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all border border-base-200 p-8 group hover:-translate-y-1"
+            >
+                <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🏙️</div>
+                <h2 class="font-bold text-primary text-xl text-center">アーバン</h2>
+                <p class="text-xs opacity-50 mt-2">都市部での取り回しと利便性を重視</p>
+            </button>
+
+            <!-- Eco Mode -->
+            <button 
+                hx-post="{{ base_path }}/api/simulation/start" 
+                hx-vals='{"theme": "eco"}'
+                hx-target="#main-canvas" 
+                hx-swap="innerHTML transition:true"
+                hx-indicator="#canvas-loading"
+                class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all border border-base-200 p-8 group hover:-translate-y-1"
+            >
+                <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">⚡</div>
+                <h2 class="font-bold text-primary text-xl text-center">エコ</h2>
+                <p class="text-xs opacity-50 mt-2">地球に優しく経済的なEV/ハイブリッド</p>
+            </button>
+
+            <!-- All Vehicles -->
+            <button 
+                hx-get="{{ base_path }}/api/vehicles" 
+                hx-target="#main-canvas" 
+                hx-swap="innerHTML transition:true"
+                hx-indicator="#canvas-loading"
+                class="card bg-secondary text-secondary-content shadow-xl hover:shadow-2xl transition-all p-8 group hover:-translate-y-1"
+            >
+                <div class="text-5xl mb-4 group-hover:rotate-12 transition-transform">🚗</div>
+                <h2 class="font-bold text-center text-xl text-white">全車両から探す</h2>
+                <p class="text-xs mt-2 opacity-80 text-white">自分でじっくり選びたい方はこちら</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Quote from sample.html -->
+    <div class="mt-16 p-8 bg-white/50 backdrop-blur rounded-3xl border border-slate-200 text-slate-600 italic text-center max-w-3xl mx-auto shadow-sm">
+        <div class="flex justify-center gap-1 mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 0.2s"></span>
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="animation-delay: 0.4s"></span>
+        </div>
+        「まずは気になるカテゴリーを選んでみてください。あなたにぴったりのプランを考えます！」
+    </div>
+</div>
+
+<!-- Initial Load Trigger (optional, if we want to dynamic load parts) -->
+<div 
+  hx-get="{{ base_path }}/api/render/canvas" 
+  hx-trigger="refreshCanvas from:body" 
+  hx-target="#main-canvas" 
+  hx-swap="innerHTML"
+  class="hidden"
+>
+</div>
+{% endblock %}

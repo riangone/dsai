@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NEXT-GEN MOTORS v1.2 | AIカーコンシェルジュ{% endblock %}</title>
+    
+    <!-- DaisyUI & Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+        <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .agent-bounce { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        /* Loading overlay for canvas */
+        #canvas-loading {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .htmx-request #canvas-loading {
+            display: flex !important;
+        }
+        .htmx-request#canvas-loading {
+            display: flex !important;
+        }
+        #main-canvas-container {
+            position: relative;
+        }
+
+        /* Chat Panel for Mobile */
+        @media (max-width: 1023px) {
+            #chat-panel {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 100;
+            }
+            #chat-panel.open {
+                transform: translateX(0);
+            }
+        }
+
+        /* Desktop Layout */
+        @media (min-width: 1024px) {
+            .desktop-layout {
+                display: flex;
+                height: calc(100vh - 64px);
+            }
+            #main-canvas-container {
+                flex: 1;
+                overflow-y: auto;
+            }
+            #chat-panel {
+                width: 380px;
+                border-left: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar from sample.html -->
+    <nav class="navbar bg-base-100/70 backdrop-blur sticky top-0 z-50 px-4 md:px-8 border-b border-base-200 h-16 shrink-0">
+        <div class="flex-1">
+            <a class="text-xl font-bold text-primary tracking-tighter" href="{{ base_path }}/" onclick="window.location.href='{{ base_path }}/'; return false;">
+                NEXT-GEN MOTORS
+            </a>
+        </div>
+        <div class="flex-none gap-2">
+            <button 
+                hx-get="{{ base_path }}/api/vehicles" 
+                hx-target="#main-canvas" 
+                class="btn btn-ghost btn-sm hidden sm:flex">
+                全車両一覧
+            </button>
+            <button 
+                class="btn btn-ghost btn-sm text-error"
+                onclick="if(confirm('会話をリセットしますか？')) { document.cookie='session_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'; location.reload(); }">
+                リセット
+            </button>
+        </div>
+    </nav>
+
+    <div class="desktop-layout flex-1">
+        <!-- Main Content Area -->
+        <main id="main-canvas-container" class="bg-slate-50">
+            <div id="canvas-loading">
+                <span class="loading loading-spinner loading-lg text-primary"></span>
+                <p class="text-sm font-bold text-slate-500">AIが分析中...</p>
+            </div>
+            <div id="main-canvas" class="container mx-auto px-4 py-8 max-w-5xl">
+                {% block canvas %}{% endblock %}
+            </div>
+        </main>
+
+        <!-- Chat Panel (Right Sidebar) -->
+        <aside id="chat-panel" class="bg-base-100 flex flex-col shadow-2xl lg:shadow-none">
+            <!-- Chat Header -->
+            <div class="p-4 border-b border-base-200 flex items-center justify-between bg-primary text-primary-content">
+                <div class="flex items-center gap-3">
+                    <div class="avatar online placeholder">
+                        <div class="bg-primary-focus text-primary-content rounded-full w-10">
+                            <span class="text-xl">🤖</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">AI Agent</p>
+                        <p class="text-[10px] opacity-70 font-bold uppercase tracking-widest">Concierge</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="btn btn-ghost btn-circle btn-sm lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4" hx-on:htmx:after-settle="this.scrollTop = this.scrollHeight">
+                <div class="chat chat-start">
+                    <div class="chat-bubble chat-bubble-primary text-sm shadow-md">
+                        こんにちは！NEXT-GEN MOTORSへようこそ。どのようなおクルマをお探しですか？
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 border-t border-base-200 bg-base-100">
+                <form 
+                    hx-post="{{ base_path }}/api/chat" 
+                    hx-target="#chat-messages" 
+                    hx-swap="beforeend"
+                    hx-on:htmx:before-request="document.getElementById('chat-input').value = ''; document.getElementById('chat-loading').classList.remove('hidden')"
+                    hx-on:htmx:after-settle="document.getElementById('chat-loading').classList.add('hidden')"
+                    class="relative"
+                >
+                    <input 
+                        id="chat-input"
+                        name="message"
+                        type="text" 
+                        placeholder="AIに相談する..." 
+                        class="input input-bordered w-full pr-12 focus:border-primary"
+                        required
+                        autocomplete="off"
+                    />
+                    <button type="submit" class="absolute right-2 top-2 btn btn-primary btn-sm btn-square">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                    </button>
+                </form>
+                <div id="chat-loading" class="hidden mt-2 text-center">
+                    <span class="loading loading-dots loading-sm text-primary"></span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Floating Chat Button (Mobile Only) -->
+    <div id="mobile-chat-btn" class="fixed bottom-6 right-6 z-[90] lg:hidden flex flex-col items-end gap-4">
+        <div id="agent-msg" class="chat chat-end hidden">
+            <div class="chat-bubble chat-bubble-primary shadow-lg text-sm">
+                気になることがあれば聞いてくださいね！
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="btn btn-circle btn-primary btn-lg shadow-2xl agent-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+        </button>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            panel.classList.toggle('open');
+            document.getElementById('agent-msg')?.classList.add('hidden');
+        }
+
+        // Show welcome bubble on mobile after delay
+        if (window.innerWidth < 1024) {
+            setTimeout(() => {
+                const msg = document.getElementById('agent-msg');
+                if (msg && !document.getElementById('chat-panel').classList.contains('open')) {
+                    msg.classList.remove('hidden');
+                }
+            }, 3000);
+        }
+
+        // Auto-scroll chat
+        const observer = new MutationObserver(() => {
+            const container = document.getElementById('chat-messages');
+            container.scrollTop = container.scrollHeight;
+        });
+        observer.observe(document.getElementById('chat-messages'), { childList: true });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+    <script>
+        document.body.addEventListener('htmx:responseError', function(evt) {
+            console.error('HTMX Response Error:', evt.detail.xhr);
+            alert('リクエストの処理中にエラーが発生しました。もう一度お試しください。');
+        });
+        document.body.addEventListener('htmx:sendError', function(evt) {
+            console.error('HTMX Send Error:', evt.detail.xhr);
+            alert('サーバーに接続できません。ネットワークを確認してください。');
+        });
+    </script>
+</body>
+</html>

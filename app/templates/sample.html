@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Agent Driven Dealer</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #f8fafc; }
+        .agent-bounce { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="navbar bg-base-100/70 backdrop-blur sticky top-0 z-50 px-8 border-b border-base-200">
+        <div class="flex-1">
+            <a class="text-xl font-bold text-primary" href="#" onclick="location.reload()">NEXT-GEN MOTORS</a>
+        </div>
+        <div class="flex-none">
+            <button hx-get="#phase-list" hx-target="#content-area" hx-swap="outerHTML" class="btn btn-ghost btn-sm">全車両一覧</button>
+        </div>
+    </nav>
+
+    <main id="main-canvas" class="container mx-auto px-4 py-12 max-w-5xl">
+        <div id="content-area" class="text-center space-y-8 py-20">
+            <h1 class="text-5xl font-extrabold leading-tight">
+                「探す」のは、もう終わりにしましょう。<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">AIがあなたに最適な一台をプロデュースします。</span>
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <button hx-get="#phase2-outdoor" hx-target="#content-area" hx-swap="outerHTML" class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all border border-base-200 p-6">
+                    <div class="text-4xl mb-2">🏕️</div>
+                    <h2 class="font-bold text-primary text-center">アウトドア</h2>
+                </button>
+
+                <button class="card bg-base-100 shadow-xl border border-base-200 p-6 opacity-50 cursor-not-allowed">
+                    <div class="text-4xl mb-2">🏙️</div>
+                    <h2 class="font-bold text-center text-gray-400">アーバン</h2>
+                </button>
+
+                <button class="card bg-base-100 shadow-xl border border-base-200 p-6 opacity-50 cursor-not-allowed">
+                    <div class="text-4xl mb-2">⚡</div>
+                    <h2 class="font-bold text-center text-gray-400">エコ</h2>
+                </button>
+
+                <button hx-get="#phase-list" hx-target="#content-area" hx-swap="outerHTML" class="card bg-secondary text-secondary-content shadow-xl hover:shadow-2xl transition-all p-6">
+                    <div class="text-4xl mb-2">🚗</div>
+                    <h2 class="font-bold text-center">全車両から探す</h2>
+                    <p class="text-[10px] mt-1 opacity-80">自分でじっくり見たい方はこちら</p>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4">
+        <div id="agent-msg" class="chat chat-end">
+            <div class="chat-bubble chat-bubble-primary shadow-lg text-sm">
+                全車両から探しますか？気になる車があれば解説しますね。
+            </div>
+        </div>
+        <button class="btn btn-circle btn-primary btn-lg shadow-2xl agent-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+        </button>
+    </div>
+
+    <template id="phase-list">
+        <div id="content-area" class="animate-in fade-in duration-500">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                <div class="text-left">
+                    <h2 class="text-3xl font-bold">車両ラインナップ</h2>
+                    <p class="opacity-60 text-sm font-bold mt-1">現在 12 台の在庫があります</p>
+                </div>
+                <div class="join">
+                    <input class="join-item btn btn-sm btn-active" type="radio" name="options" aria-label="すべて" checked/>
+                    <input class="join-item btn btn-sm" type="radio" name="options" aria-label="SUV" />
+                    <input class="join-item btn btn-sm" type="radio" name="options" aria-label="セダン" />
+                    <input class="join-item btn btn-sm" type="radio" name="options" aria-label="EV" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card bg-base-100 shadow-md border border-base-200 hover:border-primary transition-colors cursor-pointer" 
+                     hx-get="#phase2-outdoor" hx-target="#content-area" hx-swap="outerHTML">
+                    <figure class="h-40 bg-slate-200 text-slate-400 font-bold">SUV-X</figure>
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-sm font-bold">Adventure Cross</h3>
+                        <p class="text-xs opacity-60">¥4,200,000 〜</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-md border border-base-200 opacity-80">
+                    <figure class="h-40 bg-slate-100 text-slate-300 font-bold">SEDAN-S</figure>
+                    <div class="card-body p-4 text-left">
+                        <h3 class="card-title text-sm">Urban Stream</h3>
+                        <p class="text-xs opacity-60">¥3,800,000 〜</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-md border border-base-200 opacity-80">
+                    <figure class="h-40 bg-slate-100 text-slate-300 font-bold">EV-E</figure>
+                    <div class="card-body p-4 text-left">
+                        <h3 class="card-title text-sm">Eco Spark</h3>
+                        <p class="text-xs opacity-60">¥5,500,000 〜</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-md border border-base-200 opacity-80 italic flex items-center justify-center h-52 text-gray-400">
+                    ...More Models
+                </div>
+            </div>
+            <div class="mt-12 p-6 bg-base-200 rounded-2xl text-sm italic">
+                AIエージェント：「気になる車があればクリックしてください。あなたに合うポイントを解説します！」
+            </div>
+        </div>
+    </template>
+
+    <template id="phase2-outdoor">
+        <div id="content-area" class="animate-in slide-in-from-right duration-500">
+            <div class="text-left mb-8">
+                <button hx-get="#phase-list" hx-target="#content-area" hx-swap="outerHTML" class="btn btn-ghost btn-xs">← 一覧へ戻る</button>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8 bg-base-100 p-8 rounded-3xl shadow-xl border border-primary/10">
+                <div class="md:w-1/2 h-64 bg-slate-200 rounded-2xl flex items-center justify-center text-5xl font-bold text-slate-400">SUV-X</div>
+                <div class="md:w-1/2 text-left space-y-4">
+                    <div class="badge badge-primary">AI Recommendation</div>
+                    <h2 class="text-4xl font-black">Adventure Cross</h2>
+                    <p class="text-lg opacity-80">この車は、おっしゃっていた「週末のアウトドア」において、特に悪路走破性と積載量で他社を圧倒しています。</p>
+                    <div class="stats stats-vertical lg:stats-horizontal shadow bg-base-200 w-full font-bold">
+                        <div class="stat"><div class="stat-title text-[10px]">燃費</div><div class="stat-value text-lg">18.5km/L</div></div>
+                        <div class="stat"><div class="stat-title text-[10px]">定員</div><div class="stat-value text-lg">7名</div></div>
+                    </div>
+                    <button class="btn btn-primary btn-block">AIと商談（匿名）を開始する</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        document.body.addEventListener('htmx:beforeRequest', function(evt) {
+            const targetId = evt.detail.requestConfig.path;
+            if (targetId.startsWith('#')) {
+                const template = document.querySelector(targetId);
+                if (template) {
+                    evt.preventDefault();
+                    const targetEl = document.querySelector(evt.detail.requestConfig.parameters.target || '#content-area');
+                    targetEl.outerHTML = template.innerHTML;
+                    htmx.process(document.body);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
