@@ -1,0 +1,24 @@
+{# Renders both the user's message and the AI's response as chat bubbles #}
+
+{# User message bubble #}
+{% if user_message %}
+<div class="chat chat-end animate-in slide-in-from-right duration-300">
+  <div class="chat-bubble chat-bubble-neutral text-sm shadow-md font-medium">
+    {{ user_message }}
+  </div>
+</div>
+{% endif %}
+
+{# AI response bubble #}
+{% if ai_message %}
+<div class="chat chat-start animate-in slide-in-from-left duration-300">
+  <div class="chat-image avatar placeholder">
+    <div class="bg-primary text-primary-content rounded-full w-8 shadow-sm">
+      <span class="text-xs">🤖</span>
+    </div>
+  </div>
+  <div class="chat-bubble chat-bubble-primary text-sm whitespace-pre-wrap shadow-md font-medium">
+    {{ ai_message }}
+  </div>
+</div>
+{% endif %}

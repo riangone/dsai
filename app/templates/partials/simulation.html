@@ -1,0 +1,144 @@
+{# Loan simulation result partial - Next-Gen Motors Style #}
+
+<div class="space-y-8 animate-in slide-in-from-right duration-500">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-slate-200 pb-6">
+    <div class="text-left">
+      <h2 class="text-3xl font-black tracking-tighter text-slate-800 uppercase">LOAN SIMULATION</h2>
+      <p class="text-sm font-bold text-primary mt-1 opacity-80 uppercase tracking-widest">月々のスマートなお支払いプラン</p>
+    </div>
+    <div class="text-xs font-bold opacity-40 uppercase tracking-widest">
+      Reference Estimate
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Summary Column -->
+    <div class="lg:col-span-2 space-y-6">
+      <div class="card bg-white shadow-xl rounded-3xl border border-slate-100 overflow-hidden">
+        <div class="bg-primary p-8 text-white text-center">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-70 mb-2">Monthly Payment</p>
+            <div class="flex items-baseline justify-center gap-1">
+                <span class="text-xl font-bold">¥</span>
+                <span class="text-6xl font-black tracking-tighter">{{ "{:,}".format(simulation.monthly_payment) }}</span>
+            </div>
+            <p class="text-xs font-bold opacity-60 mt-4 uppercase">60 installments / 3.0% APR</p>
+        </div>
+        
+        <div class="card-body p-8">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-black text-slate-800 tracking-tighter uppercase">{{ simulation.vehicle_name }}</h3>
+                <span class="badge badge-outline font-bold opacity-40 uppercase text-[10px]">Standard Plan</span>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center py-3 border-b border-slate-50">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Vehicle Price</span>
+                    <span class="font-bold text-slate-700">¥{{ "{:,}".format(simulation.vehicle_price) }}</span>
+                </div>
+                <div class="flex justify-between items-center py-3 border-b border-slate-50">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Down Payment</span>
+                    <span class="font-bold text-error">
+                        {% if simulation.down_payment > 0 %}
+                        - ¥{{ "{:,}".format(simulation.down_payment * 10000) }}
+                        {% else %}
+                        ¥0
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="flex justify-between items-center py-3 border-b border-slate-50">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Trade-in Value</span>
+                    <span class="font-bold text-error">
+                        {% if simulation.trade_in_value > 0 %}
+                        - ¥{{ "{:,}".format(simulation.trade_in_value * 10000) }}
+                        {% else %}
+                        ¥0
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="flex justify-between items-center py-6">
+                    <span class="text-sm font-black text-slate-800 uppercase tracking-widest">Effective Amount</span>
+                    <span class="text-3xl font-black text-primary tracking-tighter">¥{{ "{:,}".format(simulation.effective_price) }}</span>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button
+          class="btn btn-primary btn-lg rounded-2xl shadow-xl shadow-primary/20 font-black tracking-tight"
+          hx-get="{{ base_path }}/api/appointment/form?vehicle_id={{ simulation.vehicle_id }}"
+          hx-target="#main-canvas"
+          hx-swap="innerHTML"
+        >
+          📅 試乗予約を申し込む
+        </button>
+        <button
+          class="btn btn-outline btn-lg rounded-2xl font-black tracking-tight border-slate-200"
+          hx-get="{{ base_path }}/api/render/canvas"
+          hx-target="#main-canvas"
+          hx-swap="innerHTML"
+        >
+          一覧に戻る
+        </button>
+      </div>
+    </div>
+
+    <!-- Adjustment Column -->
+    <div class="space-y-6">
+      <div class="card bg-slate-50 border border-slate-100 rounded-3xl p-6">
+        <h3 class="text-sm font-black text-slate-800 uppercase tracking-widest mb-6">Adjust Terms</h3>
+        
+        <form
+            hx-post="{{ base_path }}/api/simulate"
+            hx-target="#main-canvas"
+            hx-swap="innerHTML"
+            class="space-y-6"
+        >
+            <input type="hidden" name="vehicle_id" value="{{ simulation.vehicle_id }}" />
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text text-[10px] font-black text-slate-400 uppercase tracking-widest">Down Payment (万円)</span>
+              </label>
+              <input
+                type="number"
+                name="down_payment"
+                value="{{ simulation.down_payment }}"
+                min="0"
+                class="input input-bordered rounded-xl font-bold"
+              />
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text text-[10px] font-black text-slate-400 uppercase tracking-widest">Trade-in (万円)</span>
+              </label>
+              <input
+                type="number"
+                name="trade_in_value"
+                value="{{ simulation.trade_in_value }}"
+                min="0"
+                class="input input-bordered rounded-xl font-bold"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-neutral btn-block rounded-xl font-black tracking-tight">
+              再計算する
+            </button>
+        </form>
+
+        <div class="mt-8 pt-8 border-t border-slate-200">
+            <p class="text-[10px] text-slate-400 leading-relaxed font-bold">
+                ※ 表示価格は参考であり、実際の契約条件とは異なる場合があります。詳細は店舗スタッフへお問い合わせください。
+            </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

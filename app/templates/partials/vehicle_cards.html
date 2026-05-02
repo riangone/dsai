@@ -1,0 +1,132 @@
+{# Vehicle recommendation cards styled as Next-Gen Motors #}
+
+<div class="space-y-8 animate-in slide-in-from-bottom duration-500">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-slate-200 pb-6">
+    <div class="text-left">
+      <h2 class="text-3xl font-black tracking-tighter text-slate-800">RECOMMENDED FOR YOU</h2>
+      <p class="text-sm font-bold text-primary mt-1 opacity-80 uppercase tracking-widest">AIが厳選した最適なラインナップ</p>
+    </div>
+    {% if vehicles %}
+    <div class="text-xs font-bold opacity-40 uppercase tracking-widest">
+      Found {{ vehicles|length }} Vehicles
+    </div>
+    {% endif %}
+  </div>
+
+  {% if reasoning %}
+  <div class="p-4 bg-primary/5 rounded-2xl border border-primary/10 flex gap-3 items-start">
+    <div class="text-xl">💡</div>
+    <div class="text-sm text-slate-700 leading-relaxed italic">
+      <span class="font-bold text-primary not-italic">AI Agent:</span> "{{ reasoning }}"
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Vehicle cards grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for vehicle in vehicles %}
+    <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-slate-100 group overflow-hidden rounded-3xl">
+
+      <!-- Vehicle image with overlay -->
+      <figure class="relative h-56 overflow-hidden bg-slate-100">
+        <img
+          src="{{ vehicle.image_url }}"
+          alt="{{ vehicle.make }} {{ vehicle.model }}"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          onerror="this.src='https://placehold.co/600x400/f1f5f9/64748b?text={{ vehicle.make }}+{{ vehicle.model }}'"
+        />
+        <div class="absolute top-4 left-4 flex flex-col gap-2">
+          <div class="badge badge-primary font-bold shadow-lg uppercase text-[10px] py-3 px-4">AI Recommended</div>
+          {% if vehicle.drive_type == "4WD" %}
+          <div class="badge badge-neutral font-bold shadow-lg text-[10px] py-3 px-4 uppercase tracking-tighter">Performance 4WD</div>
+          {% endif %}
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+            <span class="text-white font-black text-xl tracking-tighter">{{ vehicle.year }} {{ vehicle.make }}</span>
+        </div>
+      </figure>
+
+      <div class="card-body p-6 space-y-4 text-left">
+        <div>
+          <div class="flex items-baseline justify-between">
+            <h3 class="text-2xl font-black text-slate-800 tracking-tighter uppercase">{{ vehicle.model }}</h3>
+            <span class="text-xs font-bold opacity-40 tracking-widest">{{ vehicle.body_type }}</span>
+          </div>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-3xl font-black text-primary tracking-tighter">¥{{ "{:,}".format(vehicle.price) }}</span>
+            <span class="text-[10px] font-bold opacity-40 uppercase">Inc. Tax</span>
+          </div>
+        </div>
+
+        <!-- Specs in Stat format -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="text-[9px] font-bold opacity-40 uppercase tracking-widest mb-1">Efficiency</div>
+            <div class="text-sm font-black text-slate-700">
+              {% if vehicle.fuel_efficiency > 0 %}
+                {{ vehicle.fuel_efficiency }} <span class="text-[10px]">km/L</span>
+              {% else %}
+                EV / Electric
+              {% endif %}
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="text-[9px] font-bold opacity-40 uppercase tracking-widest mb-1">Cargo</div>
+            <div class="text-sm font-black text-slate-700">{{ vehicle.cargo_volume }} <span class="text-[10px]">Liters</span></div>
+          </div>
+        </div>
+
+        <!-- AI description -->
+        <p class="text-xs text-slate-500 leading-relaxed font-medium italic">
+          "{{ vehicle.ai_description }}"
+        </p>
+
+        <!-- Action buttons -->
+        <div class="card-actions flex flex-col gap-2 pt-2">
+          <button
+            class="btn btn-primary btn-block rounded-2xl shadow-lg shadow-primary/20 font-black tracking-tight"
+            hx-post="{{ base_path }}/api/simulate"
+            hx-vals='{"vehicle_id": "{{ vehicle.id }}", "down_payment": "0", "trade_in_value": "0"}'
+            hx-target="#main-canvas"
+            hx-swap="innerHTML"
+          >
+            シミュレーションを開始
+          </button>
+
+          <button
+            class="btn btn-ghost btn-block btn-sm rounded-xl font-bold opacity-60 hover:opacity-100"
+            hx-get="{{ base_path }}/api/appointment/form?vehicle_id={{ vehicle.id }}"
+            hx-target="#main-canvas"
+            hx-swap="innerHTML"
+          >
+            試乗予約を申し込む
+          </button>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if not vehicles %}
+  <div class="p-12 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-center">
+    <div class="text-5xl mb-4">🔍</div>
+    <h3 class="text-xl font-bold text-slate-400">条件に合う車両が見つかりませんでした</h3>
+    <p class="text-sm text-slate-400 mt-2">チャットで別の条件を伝えてみてください</p>
+  </div>
+  {% endif %}
+
+  <!-- Back Button -->
+  <div class="pt-8 flex justify-center">
+    <button 
+        hx-get="{{ base_path }}/" 
+        hx-target="body" 
+        class="btn btn-ghost btn-sm font-bold opacity-40 hover:opacity-100"
+    >
+        ← トップへ戻る
+    </button>
+  </div>
+
+</div>
