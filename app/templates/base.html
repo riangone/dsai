@@ -210,7 +210,25 @@
         observer.observe(document.getElementById('chat-messages'), { childList: true });
     </script>
     {% block extra_scripts %}{% endblock %}
+    <!-- Image Preview Modal -->
+    <input type="checkbox" id="image-preview-modal" class="modal-toggle" />
+    <div class="modal modal-open:flex" id="preview-modal">
+        <div class="modal-box relative max-w-3xl">
+            <label for="image-preview-modal" class="btn btn-sm btn-circle absolute right-2 top-2">✕</label>
+            <h3 id="preview-title" class="font-bold text-lg mb-4"></h3>
+            <img id="preview-image" src="" alt="Preview" class="w-full rounded-box object-contain max-h-[70vh]" />
+        </div>
+        <label class="modal-backdrop" for="image-preview-modal"></label>
+    </div>
+
     <script>
+        // Image preview function
+        function showPreview(src, title) {
+            document.getElementById('preview-image').src = src;
+            document.getElementById('preview-title').textContent = title;
+            document.getElementById('image-preview-modal').checked = true;
+        }
+
         document.body.addEventListener('htmx:responseError', function(evt) {
             console.error('HTMX Response Error:', evt.detail.xhr);
             alert('リクエストの処理中にエラーが発生しました。もう一度お試しください。');

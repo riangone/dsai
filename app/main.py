@@ -9,6 +9,7 @@ from typing import AsyncGenerator
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.database import Base, AsyncSessionLocal, engine
@@ -109,12 +110,15 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(
-    root_path="/dsai",
     title="CARiA - AI Car Concierge",
     description="Agent-Driven UI for car purchase assistance",
     version="1.0.0",
     lifespan=lifespan,
 )
+
+# Mount static files (for local vehicle images)
+STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 # Include routers
 app.include_router(sessions.router, tags=["sessions"])
