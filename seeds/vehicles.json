@@ -10,7 +10,13 @@
     "fuel_efficiency": 16.6,
     "tags": ["SUV", "4WD", "プレミアム", "デザイン", "積載力", "福祉車両"],
     "ai_description": "魂動デザインと上質な室内が際立つマツダのミドルSUV。ディーゼルエンジンの選択肢もあり、力強い走りとプレミアムな乗り心地を両立したロングセラー。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX5"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/cx-5/251009_cx5_top_hero_01_top_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-5/251009_cx5_top_hero_01_top_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-5/251009_cx5_feature_ext_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-5/251009_cx5_feature_int_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-5/251009_cx5_feature_per_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -23,7 +29,12 @@
     "fuel_efficiency": 18.2,
     "tags": ["SUV", "4WD", "ラージSUV", "プレミアム", "PHEV", "積載力"],
     "ai_description": "マツダが放つプレミアムラージSUV。縦置きエンジンレイアウトと後輪駆動ベースのAWDで高い走行性能を実現。PHEVモデルも選択でき、環境性能も優秀。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX60"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/cx-60/medium-less_is_more_cx60__250731.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-60/medium-less_is_more_cx60__250731.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-60/medium-cx60_cx60__2507313.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-60/medium-cx60_cx60__2507314.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -36,7 +47,12 @@
     "fuel_efficiency": 17.8,
     "tags": ["スポーティ", "デザイン", "プレミアム", "走り"],
     "ai_description": "マツダの哲学「Be a driver.」を体現する次世代ハッチバック。流麗なデザインと運転する喜びを追求した走行性能で、日常使いをドライビングプレジャーに変える。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA3"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda3/251009_m3_fb_hero_01_top_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda3/251009_m3_fb_hero_01_top_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda3/251009_m3_fb_top_design_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda3/251009_m3_fb_top_interior_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -49,7 +65,12 @@
     "fuel_efficiency": 0.0,
     "tags": ["EV", "電気自動車", "環境配慮", "クロスオーバー", "ロータリーEV", "福祉車両"],
     "ai_description": "マツダ初の量産EV。滑らかな加速と静粛性が魅力で、日常の通勤から週末のドライブまで快適。ロータリーEVモデルも選択可能。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MX30"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mx-30/251020_hero_mx30_00_top_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mx-30/251020_hero_mx30_00_top_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/mx-30/240718_mx30_00_top_exterior_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/mx-30/240718_mx30_00_top_interior_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -62,7 +83,11 @@
     "fuel_efficiency": 17.2,
     "tags": ["SUV", "4WD", "コンパクトSUV", "デザイン"],
     "ai_description": "マツダらしい洗練されたデザインとコンパクトさを融合。都市部での使いやすさと週末のドライブを快適にする走行性能を備えたクロスオーバーSUV。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX3"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/common/251211_size_exterior_bnr.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -75,7 +100,10 @@
     "fuel_efficiency": 17.2,
     "tags": ["SUV", "4WD", "コンパクトSUV", "プレミアム", "デザイン"],
     "ai_description": "マツダらしい洗練されたデザインとコンパクトさを融合。都市部での使いやすさと週末のドライブを快適にする走行性能を備えたクロスオーバーSUV。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX30"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/common/251211_size_exterior_bnr.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/common/251211_size_exterior_bnr.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -88,7 +116,10 @@
     "fuel_efficiency": 16.0,
     "tags": ["SUV", "4WD", "3列シート", "ファミリー", "ディーゼル"],
     "ai_description": "マツダの3列シートSUV。広い室内空間とディーゼルエンジンの力強い走りで、大家族のアウトドアや長距離ドライブに最適。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX8"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -101,7 +132,10 @@
     "fuel_efficiency": 17.0,
     "tags": ["SUV", "4WD", "ラージSUV", "PHEV", "プレミアム"],
     "ai_description": "マツダのフラッグシップラージSUV。後輪駆動ベースのAWDとPHEVモデルを選択可能。最高品質の室内空間と走行性能を誇る。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX80"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/purchase/suv/251211_banner_size_exterior_bnr_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -114,7 +148,10 @@
     "fuel_efficiency": 20.3,
     "tags": ["コンパクト", "ハッチバック", "低燃費", "e-SKYACTIV G", "福祉車両"],
     "ai_description": "マツダのコンパクトハッチバック。e-SKYACTIV Gハイブリッドで高い燃費性能を実現し、都市部での使いやすさと運転の楽しさを両立。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA2"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda2/251009_mazda2_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda2/251009_mazda2_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -127,7 +164,11 @@
     "fuel_efficiency": 15.2,
     "tags": ["スポーツカー", "オープンカー", "2シーター", "走り", "デザイン", "福祉車両"],
     "ai_description": "マツダのアイコニックなオープンスポーツカー。軽量なボディと50:50の重量配分で、運転する喜びを極めたスポーツドライビングを提供。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Roadster"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/roadster/251009_roadster_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/roadster/251009_roadster_top_hero_pc.jpg",
+      "https://www.mazda.co.jp/globalassets/assets/cars/roadster/251009_roadster_top_exterior_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -140,7 +181,10 @@
     "fuel_efficiency": 15.2,
     "tags": ["スポーツカー", "リトラクタブルハードトップ", "2シーター", "走り", "デザイン", "福祉車両"],
     "ai_description": "マツダのリトラクタブルハードトップを備えたオープンスポーツカー。ロードスターの運転する喜びに、より高い静粛性と全天候性をプラス。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+RoadsterRF"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/roadster-rf/251009_roadster_rf_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/roadster-rf/251009_roadster_rf_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -153,7 +197,10 @@
     "fuel_efficiency": 21.5,
     "tags": ["セダン", "プレミアム", "走り", "デザイン"],
     "ai_description": "マツダのフラッグシップセダン。流麗なデザインと後輪駆動ベースの走行性能で、大人のための上質なドライビングを提供。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA6Sedan"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda6-sedan/251009_mazda6_sedan_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda6-sedan/251009_mazda6_sedan_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -166,7 +213,10 @@
     "fuel_efficiency": 20.0,
     "tags": ["ステーションワゴン", "プレミアム", "積載力", "走り"],
     "ai_description": "マツダのステーションワゴン。広いラゲッジスペースと後輪駆動ベースの走行性能で、長距離ドライブやアウトドアに最適。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA6Wagon"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda6-wagon/251009_mazda6_wagon_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda6-wagon/251009_mazda6_wagon_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -179,7 +229,10 @@
     "fuel_efficiency": 25.1,
     "tags": ["軽自動車", "低燃費", "コンパクト", "使いやすい", "福祉車両"],
     "ai_description": "マツダの軽自動車。25.1km/Lの高い燃費性能と軽自動車とは思えない広い室内空間で、日常使いに最適。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Flair"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/flair/251009_flair_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/flair/251009_flair_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -192,7 +245,10 @@
     "fuel_efficiency": 22.6,
     "tags": ["軽自動車", "ワゴン", "低燃費", "使いやすい", "福祉車両"],
     "ai_description": "マツダの軽ワゴン。広いラゲッジスペースと高い燃費性能で、買い物や送迎など日常使いに便利。福祉車両対応。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+FlairWagon"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/flair-wagon/251009_flair_wagon_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/flair-wagon/251009_flair_wagon_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -205,7 +261,10 @@
     "fuel_efficiency": 17.3,
     "tags": ["商用車", "バン", "低燃費", "使いやすい"],
     "ai_description": "マツダの主力商用バン。広い荷室と高い燃費性能で、配送や営業用に最適。耐久性と使いやすさを両立した商用車。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+FamiliaVan"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/familia-van/251009_familia_van_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/familia-van/251009_familia_van_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -218,7 +277,10 @@
     "fuel_efficiency": 24.2,
     "tags": ["商用車", "バン", "ハイブリッド", "低燃費", "環境配慮"],
     "ai_description": "マツダのハイブリッド商用バン。24.2km/Lの高い燃費で維持費を削減し、商用用途での経済性を追求。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+FamiliaVan+Hybrid"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/familia-van-hybrid/251009_familia_van_hybrid_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/familia-van-hybrid/251009_familia_van_hybrid_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -231,7 +293,10 @@
     "fuel_efficiency": 12.0,
     "tags": ["商用車", "バン", "大容量", "耐久性"],
     "ai_description": "マツダの大型商用バン。広大な荷室と力強い走りで、大型配送や建設現場用に最適。耐久性に優れる。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+BongoBrawnyVan"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/bongo-brawny-van/251009_bongo_brawny_van_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/bongo-brawny-van/251009_bongo_brawny_van_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -244,7 +309,10 @@
     "fuel_efficiency": 18.7,
     "tags": ["軽商用", "ワゴン", "低燃費", "使いやすい"],
     "ai_description": "マツダの軽商用ワゴン。コンパクトなサイズで街中の配送や小物運搬に便利。高い燃費性能で維持費を抑える。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+ScrumWagon"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/scrum-wagon/251009_scrum_wagon_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/scrum-wagon/251009_scrum_wagon_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -257,7 +325,10 @@
     "fuel_efficiency": 18.7,
     "tags": ["軽商用", "トラック", "低燃費", "耐久性"],
     "ai_description": "マツダの軽トラック。コンパクトで取り回しやすく、軽配送や農作業用に最適。高い燃費と耐久性を兼ね備える。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+ScrumTruck"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/scrum-truck/251009_scrum_truck_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/scrum-truck/251009_scrum_truck_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -270,7 +341,10 @@
     "fuel_efficiency": 17.8,
     "tags": ["スポーティ", "デザイン", "特別仕様車", "レトロ"],
     "ai_description": "MAZDA3をベースにレトロかつスポーティなデザインを施した特別仕様車。流麗なボディに専用パーツを組み合わせ、走りの楽しさをさらに強調。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA3+Retro"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda3-retro-sports/251009_mazda3_retro_sports_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda3-retro-sports/251009_mazda3_retro_sports_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -283,7 +357,10 @@
     "fuel_efficiency": 16.6,
     "tags": ["SUV", "4WD", "福祉車両", "特装車", "リフトアップシート"],
     "ai_description": "CX-5をベースに助手席リフトアップシートを装備した福祉特装車。乗り降りが楽になり、福祉利用者や介護者にやさしい設計。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX5+LiftUp"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/cx-5-lift-up/251009_cx5_lift_up_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-5-lift-up/251009_cx5_lift_up_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -296,7 +373,10 @@
     "fuel_efficiency": 15.2,
     "tags": ["スポーツカー", "オープンカー", "特別仕様車", "プレミアム", "デザイン"],
     "ai_description": "ロードスターをベースに上質な内装と専用デザインパーツを採用した特別仕様車。スポーツドライビングにプレミアムな心地よさをプラス。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Roadster+Signature"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/roadster-signature/251009_roadster_signature_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/roadster-signature/251009_roadster_signature_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -307,9 +387,12 @@
     "drive_type": "2WD",
     "cargo_volume": 600,
     "fuel_efficiency": 12.0,
-    "tags": ["商用車", "バン", "特装車", "冷蔵", "配送用"],
+    "tags": ["商用車", "バン", "特装車", "冷藏", "配送用"],
     "ai_description": "ボンゴブローニイバンをベースに冷蔵装置を搭載した特装車。食品配送や生鮮物運搬に最適な温度管理が可能。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Bongo+Reizou"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/bongo-brawny-van-reizou/251009_bongo_reizou_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/bongo-brawny-van-reizou/251009_bongo_reizou_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -322,7 +405,10 @@
     "fuel_efficiency": 18.7,
     "tags": ["軽商用", "トラック", "特装車", "ダンプ", "建設用"],
     "ai_description": "スクラムトラックをベースにダンプ機能を搭載した特装車。建設現場や農作業での土砂運搬に便利。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Scrum+Dump"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/scrum-truck-dump/251009_scrum_dump_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/scrum-truck-dump/251009_scrum_dump_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -335,7 +421,10 @@
     "fuel_efficiency": 20.3,
     "tags": ["コンパクト", "ハッチバック", "特別仕様車", "ヒーリング", "低燃費"],
     "ai_description": "MAZDA2をベースにリラクゼーションを重視した内装と専用パーツを採用した特別仕様車。日常使いに心地よい空間を提供。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+MAZDA2+Healing"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/mazda2-healing/251009_mazda2_healing_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/mazda2-healing/251009_mazda2_healing_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -348,7 +437,10 @@
     "fuel_efficiency": 18.2,
     "tags": ["SUV", "4WD", "PHEV", "特別仕様車", "プレミアム"],
     "ai_description": "CX-60 PHEVをベースに専用外装・内装を施した特別仕様車。プレミアムな走りと環境性能をさらに高めたモデル。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+CX60+PHEV+Special"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/cx-60-phev-special/251009_cx60_phev_special_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/cx-60-phev-special/251009_cx60_phev_special_top_hero_pc.jpg"
+    ]
   },
   {
     "make": "Mazda",
@@ -361,6 +453,9 @@
     "fuel_efficiency": 25.1,
     "tags": ["軽自動車", "クロスオーバー", "低燃費", "特別仕様車"],
     "ai_description": "フレアをベースにSUVテイストを加えたクロスオーバー仕様。軽自動車の使いやすさとSUVの力強さを両立。",
-    "image_url": "https://placehold.co/400x250?text=Mazda+Flair+Crossover"
+    "image_url": "https://www.mazda.co.jp/globalassets/assets/cars/flair-crossover/251009_flair_crossover_top_hero_pc.jpg",
+    "images": [
+      "https://www.mazda.co.jp/globalassets/assets/cars/flair-crossover/251009_flair_crossover_top_hero_pc.jpg"
+    ]
   }
 ]

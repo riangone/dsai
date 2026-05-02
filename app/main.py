@@ -56,6 +56,7 @@ async def _seed_vehicles() -> None:
                         tags=item.get("tags", []),
                         ai_description=item.get("ai_description", ""),
                         image_url=item.get("image_url", ""),
+                        images=item.get("images", []),
                     )
                     db.add(vehicle)
                 await db.commit()

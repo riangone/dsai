@@ -29,22 +29,41 @@
     {% for vehicle in vehicles %}
     <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-slate-100 group overflow-hidden rounded-3xl">
 
-      <!-- Vehicle image with overlay -->
-      <figure class="relative h-56 overflow-hidden bg-slate-100">
+      <!-- Vehicle image with overlay & thumbnail switcher (Mazda official style) -->
+      <figure class="relative h-64 overflow-hidden bg-slate-100 rounded-t-3xl">
+        <!-- Main image -->
         <img
+          id="main-img-{{ vehicle.id }}"
           src="{{ vehicle.image_url }}"
           alt="{{ vehicle.make }} {{ vehicle.model }}"
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           onerror="this.src='https://placehold.co/600x400/f1f5f9/64748b?text={{ vehicle.make }}+{{ vehicle.model }}'"
         />
+        <!-- Thumbnail switcher (if multiple images) -->
+        {% if vehicle.images and vehicle.images|length > 1 %}
+        <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2 px-3">
+          {% for img in vehicle.images %}
+          <button
+            type="button"
+            onclick="document.getElementById('main-img-{{ vehicle.id }}').src='{{ img }}'"
+            class="w-10 h-10 rounded-lg overflow-hidden border-2 border-white hover:border-primary transition-all duration-300 shadow-md"
+            aria-label="Switch to image {{ loop.index }}"
+          >
+            <img src="{{ img }}" class="w-full h-full object-cover" />
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <!-- Badges overlay -->
         <div class="absolute top-4 left-4 flex flex-col gap-2">
           <div class="badge badge-primary font-bold shadow-lg uppercase text-[10px] py-3 px-4">AI Recommended</div>
           {% if vehicle.drive_type == "4WD" %}
-          <div class="badge badge-neutral font-bold shadow-lg text-[10px] py-3 px-4 uppercase tracking-tighter">Performance 4WD</div>
+          <div class="badge badge-neutral font-bold shadow-lg text-[10px] py-3 px-4 uppercase tracking-tight">Performance 4WD</div>
           {% endif %}
         </div>
-        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-            <span class="text-white font-black text-xl tracking-tighter">{{ vehicle.year }} {{ vehicle.make }}</span>
+        <!-- Gradient title overlay -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+          <span class="text-white font-black text-xl tracking-tight">{{ vehicle.year }} {{ vehicle.make }}</span>
         </div>
       </figure>
 

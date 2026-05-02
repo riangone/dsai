@@ -34,6 +34,7 @@ class Vehicle(Base):
     tags: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     ai_description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     image_url: Mapped[str] = mapped_column(String(500), nullable=False, default="")
+    images: Mapped[list] = mapped_column(JSON, nullable=False, default=list)  # 多张图片链接数组
 
 
 class Session(Base):
